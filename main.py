@@ -10,13 +10,13 @@ gate that rejects drift before editing.
 
 import os
 
-ENTRY = """MILO 6x5s 16:9 24fps
-LOCKS verbatim M:8mo orange tabby,cream muzzle/paws,3 brow stripes,L-ear notch,amber eyes,teal collar+brass bell,cream tail-tip,head:body1:1.4,3D L:hex brass lantern,red tassel,2700K flame V:wet#5B6B7A amber#FFB347 DOF
-PROMPT M::1.5+L+action+cam+V+"identical cat" NEG morph,limbs+,mark change,flicker,warped face,size drift
-CHAIN 1MJ6.1 sheet --s250 --seed4177 F/L --cref hero --cw100 --sref look --sw80 seed4177+n 3Kling2.1 i2v5s creativity.35 rel.8 4inpaint/RIFE drift 5Topaz Proteus1080p 6Resolve1LUT+glow
-SCENES dying→bright, L→R. S1 Wide: Milo finds lantern, rain, dying. S2 Track: carries it, puddles. S3 MS: shields it, gust. S4 MCU steps: bell rings, it steadies. S5 CU: glow wet fur, rain eases. S6 Pullback: curls by glow.
-SOUND rain loop-18LUFS;hum110+220Hz-30dB up S3-6;piano E-G-B72bpm S2+;meow pitch-only;bell@S4;no voice;12f xfade;master-14LUFS
-QC overlay:stripes,notch,collar,bell exact;reject morph,flicker,size drift;glow10→70%;≤3 takes,1 var(seed>cam>action)
+ENTRY = """Despair→warmth, 6x5s 16:9.
+LOCKS Milo: 8mo orange tabby, cream muzzle/paws, exactly 3 brow stripes, L-ear notch, amber eyes, teal collar+brass bell, cream tail-tip, head:body1:1.4; hex brass lantern, red tassel, 2700K; look wet slate #5B6B7A, lantern glow #FFB347.
+PROMPT locks+action+camera+look+'identical cat'. NEG morph, limbs+, mark change, flicker, warped face, size drift.
+CHAIN MJ6.1 s250 seed4177; F/L --cref hero --cw100 --sref look --sw80 seed4177+scene; Kling2.1 i2v creativity.35 relevance.8; inpaint/RIFE; Topaz Proteus1080p; Resolve1LUT+glow.
+SCENES L→R S1 Wide: finds lantern, dying S2 Track: carries, puddles. S3 MS: gust, shields flame. S4 MCU steps: bell, breath relights wick. S5 CU porch: warmth, rain stops. S6 Pullback: curls by glow.
+SOUND rain-18LUFS fade S5-6;hum110+220Hz-30dB S3+;piano E-G-B72bpm S2+;meow pitch-only;bell@S4;no voice;12f fade;master-14LUFS.
+QC overlay: marks/notch/collar/bell exact; reject morph/flicker/size drift; ≤3 takes, 1 var(seed>camera>action).
 """
 
 
